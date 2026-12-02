@@ -33,7 +33,7 @@ Researchers working across dozens of PDFs and preprints struggle with three recu
 
 - **GitHub Repository**: https://github.com/Kkt04/ResearchMind
 - **Live Demo**: Not currently hosted; run locally or via Docker Compose using the instructions below.
-- **Application Preview**: The React frontend provides three core views—**Research Library** (`/`), **Ask Research** (`/query`), and **Generate Review** (`/review`)—plus an interactive **Paper Inspector** modal. *(Add screenshots in `docs/` once captured from a running local instance.)*
+- **Application Preview**: The React frontend provides a public landing page (`/`), an interactive 6-step onboarding guide (`/how-to-use`), and three core workspace views—**Research Library** (`/workspace`), **Ask Research** (`/query`), and **Generate Review** (`/review`)—plus an interactive **Paper Inspector** modal. *(Add screenshots in `docs/` once captured from a running local instance.)*
 
 ---
 
@@ -176,11 +176,12 @@ MongoDB is the primary application database using PyMongo's native asynchronous 
 ## 11. Frontend Architecture
 
 Built in React 18 + Vite + Tailwind CSS (`frontend/src/`):
-- **Responsive Layout** ([`App.jsx`](frontend/src/App.jsx), [`Sidebar.jsx`](frontend/src/components/layout/Sidebar.jsx)): Fixed desktop sidebar (`lg+`) with a slide-over mobile drawer and live `/health` indicator.
+- **Public Landing & Onboarding** ([`Landing.jsx`](frontend/src/pages/Landing.jsx), [`HowToUse.jsx`](frontend/src/pages/HowToUse.jsx), [`PublicNavbar.jsx`](frontend/src/components/layout/PublicNavbar.jsx)): Dedicated `/` landing page with interactive component preview, feature overview, architecture explanation, and `/how-to-use` 6-step interactive guide (with progress tracking, expandable instructions, copyable example prompts, and direct "Try in Chat" launch).
+- **Workspace Layout** ([`App.jsx`](frontend/src/App.jsx), [`Sidebar.jsx`](frontend/src/components/layout/Sidebar.jsx)): Fixed desktop sidebar (`lg+`) with a slide-over mobile drawer, live `/health` indicator, and links back to `/` and `/how-to-use`. Unknown routes render [`NotFound.jsx`](frontend/src/pages/NotFound.jsx).
 - **API & SSE Client** ([`api.js`](frontend/src/lib/api.js)): Axios for REST endpoints plus a native `fetch` + `ReadableStream` SSE parser (`postSSE`) supporting `AbortController` cancellation.
-- **Research Library** ([`Dashboard.jsx`](frontend/src/pages/Dashboard.jsx)): MongoDB aggregation stats cards, debounced search, status/source filters, pagination, live 1.5s polling progress bars for active ingestion jobs, custom delete confirmation modal, and [`PaperDetailModal.jsx`](frontend/src/components/features/PaperDetailModal.jsx).
-- **Grounded Chat** ([`Query.jsx`](frontend/src/pages/Query.jsx)): Mode selector (`full`, `methods`, `datasets`, `findings`, `gaps`), paper scope filter, MongoDB conversation history drawer, streaming token renderer with Stop button, low-evidence callout, and clickable source citations opening the Paper Inspector at the cited page.
-- **Literature Review** ([`Review.jsx`](frontend/src/pages/Review.jsx)): Paper scope selection, live streaming section preview, saved review history, clickable references, and `.md` export.
+- **Research Library** ([`Dashboard.jsx`](frontend/src/pages/Dashboard.jsx)) at `/workspace`: MongoDB aggregation stats cards, debounced search, status/source filters, pagination, live 1.5s polling progress bars for active ingestion jobs, custom delete confirmation modal, and [`PaperDetailModal.jsx`](frontend/src/components/features/PaperDetailModal.jsx).
+- **Grounded Chat** ([`Query.jsx`](frontend/src/pages/Query.jsx)) at `/query`: Mode selector (`full`, `methods`, `datasets`, `findings`, `gaps`), paper scope filter, MongoDB conversation history drawer, streaming token renderer with Stop button, low-evidence callout, and clickable source citations opening the Paper Inspector at the cited page.
+- **Literature Review** ([`Review.jsx`](frontend/src/pages/Review.jsx)) at `/review`: Paper scope selection, live streaming section preview, saved review history, clickable references, and `.md` export.
 
 ---
 
@@ -204,9 +205,9 @@ ResearchMind/
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── components/          # layout/Sidebar, ui/*, features/{PaperCard,PaperDetailModal,AddPaperModal,RateModal}
+│   │   ├── components/          # layout/{Sidebar,PublicNavbar}, ui/*, features/*
 │   │   ├── lib/api.js           # REST + SSE client
-│   │   ├── pages/               # Dashboard, Query, Review
+│   │   ├── pages/               # Landing, HowToUse, Dashboard (/workspace), Query, Review, NotFound
 │   │   └── App.jsx
 │   ├── Dockerfile
 │   ├── nginx.conf               # SPA routing + /api & /health proxy (SSE buffering disabled)

@@ -228,7 +228,8 @@ class FakeAsyncDatabase:
 
 
 @pytest.fixture
-async def fake_db():
+async def fake_db(monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.cognee_enabled", False)
     db = FakeAsyncDatabase()
     set_database_for_testing(db)
     await query_cache.invalidate_all()

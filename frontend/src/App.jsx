@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Menu, Brain } from 'lucide-react'
 import Sidebar from './components/layout/Sidebar.jsx'
+import Landing from './pages/Landing.jsx'
+import HowToUse from './pages/HowToUse.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Query from './pages/Query.jsx'
 import Review from './pages/Review.jsx'
+import NotFound from './pages/NotFound.jsx'
 
-function App() {
+function WorkspaceLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
@@ -30,13 +33,44 @@ function App() {
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <main className="flex-1 lg:ml-64 min-w-0">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/query" element={<Query />} />
-          <Route path="/review" element={<Review />} />
-        </Routes>
+        {children}
       </main>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/how-to-use" element={<HowToUse />} />
+      <Route
+        path="/workspace"
+        element={(
+          <WorkspaceLayout>
+            <Dashboard />
+          </WorkspaceLayout>
+        )}
+      />
+      <Route path="/library" element={<Navigate to="/workspace" replace />} />
+      <Route
+        path="/query"
+        element={(
+          <WorkspaceLayout>
+            <Query />
+          </WorkspaceLayout>
+        )}
+      />
+      <Route
+        path="/review"
+        element={(
+          <WorkspaceLayout>
+            <Review />
+          </WorkspaceLayout>
+        )}
+      />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   )
 }
 

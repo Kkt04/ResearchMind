@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
-import { Network, MessageCircleQuestion, FileText, Brain, X } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { Network, MessageCircleQuestion, FileText, Brain, X, HelpCircle, Home } from 'lucide-react'
 import { getHealth } from '../../lib/api.js'
 
 const navItems = [
-  { to: '/', label: 'Research Library', icon: Network, end: true },
+  { to: '/workspace', label: 'Research Library', icon: Network, end: true },
   { to: '/query', label: 'Ask Research', icon: MessageCircleQuestion },
   { to: '/review', label: 'Generate Review', icon: FileText },
 ]
@@ -44,15 +44,17 @@ export default function Sidebar({ open, onClose }) {
         } lg:translate-x-0`}
       >
         <div className="px-6 py-6 border-b border-white/5 flex items-start justify-between">
-          <div>
+          <Link to="/" onClick={onClose} className="group block">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-graph-500 flex items-center justify-center">
                 <Brain size={18} className="text-white" />
               </div>
-              <span className="font-display text-lg tracking-tight">ResearchMind</span>
+              <span className="font-display text-lg tracking-tight group-hover:text-graph-100 transition-colors">
+                ResearchMind
+              </span>
             </div>
             <p className="text-xs text-white/40 mt-2 font-mono">living literature review</p>
-          </div>
+          </Link>
           <button
             onClick={onClose}
             className="lg:hidden text-white/50 hover:text-white p-1"
@@ -81,6 +83,31 @@ export default function Sidebar({ open, onClose }) {
               {label}
             </NavLink>
           ))}
+
+          <div className="pt-4 mt-4 border-t border-white/10 space-y-1">
+            <NavLink
+              to="/how-to-use"
+              onClick={onClose}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-3 py-2 rounded-lg text-xs transition-colors ${
+                  isActive
+                    ? 'bg-graph-500/20 text-graph-100 font-medium'
+                    : 'text-white/50 hover:text-white hover:bg-white/5'
+                }`
+              }
+            >
+              <HelpCircle size={15} />
+              How to Use
+            </NavLink>
+            <Link
+              to="/"
+              onClick={onClose}
+              className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-white/50 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              <Home size={15} />
+              Overview / Home
+            </Link>
+          </div>
         </nav>
 
         <div className="px-6 py-5 border-t border-white/5 space-y-2.5">

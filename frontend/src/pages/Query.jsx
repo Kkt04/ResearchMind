@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Send,
   Loader2,
@@ -38,8 +39,9 @@ const MODES = [
 ]
 
 export default function Query() {
+  const [searchParams, setSearchParams] = useSearchParams()
   const [messages, setMessages] = useState([])
-  const [input, setInput] = useState('')
+  const [input, setInput] = useState(() => searchParams.get('q') || '')
   const [streaming, setStreaming] = useState(false)
   const [mode, setMode] = useState('full')
   const [conversationId, setConversationId] = useState(null)
@@ -68,7 +70,10 @@ export default function Query() {
 
   useEffect(() => {
     loadSidebarData()
-  }, [loadSidebarData])
+    if (searchParams.get('q')) {
+      setSearchParams({}, { replace: true })
+    }
+  }, [loadSidebarData, searchParams, setSearchParams])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
