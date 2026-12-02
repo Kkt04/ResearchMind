@@ -5,13 +5,15 @@ __pycache__/
 *.pyc
 *.pyo
 *.db
+*.log
 error.log
 papers_db.json
+backend/data/
+.pytest_cache/
 
 # Environment files
 .env
 .env.local
-.env.example
 
 # Frontend
 frontend/node_modules/

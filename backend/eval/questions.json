@@ -1,0 +1,146 @@
+[
+  {
+    "id": "q01",
+    "category": "factual",
+    "question": "What BLEU scores did the Transformer achieve on WMT 2014 English-to-German and English-to-French?",
+    "expected_paper_ids": ["eval-paper-1"],
+    "expected_keywords": ["28.4", "41.8", "bleu", "wmt"],
+    "unanswerable": false
+  },
+  {
+    "id": "q02",
+    "category": "methodology",
+    "question": "What two unsupervised pre-training tasks does BERT use?",
+    "expected_paper_ids": ["eval-paper-2"],
+    "expected_keywords": ["masked language modeling", "mlm", "next sentence prediction", "nsp"],
+    "unanswerable": false
+  },
+  {
+    "id": "q03",
+    "category": "factual",
+    "question": "What score did BERT achieve on GLUE and SQuAD v1.1?",
+    "expected_paper_ids": ["eval-paper-2"],
+    "expected_keywords": ["80.5", "93.2", "glue", "squad"],
+    "unanswerable": false
+  },
+  {
+    "id": "q04",
+    "category": "methodology",
+    "question": "How does RAG combine parametric and non-parametric memory?",
+    "expected_paper_ids": ["eval-paper-3"],
+    "expected_keywords": ["bart", "dpr", "wikipedia", "dense"],
+    "unanswerable": false
+  },
+  {
+    "id": "q05",
+    "category": "datasets",
+    "question": "Which datasets were used to evaluate speech-based depression detection with wav2vec 2.0?",
+    "expected_paper_ids": ["eval-paper-4"],
+    "expected_keywords": ["daic-woz", "e-daic", "189", "phq-8"],
+    "unanswerable": false
+  },
+  {
+    "id": "q06",
+    "category": "factual",
+    "question": "What macro-F1 and RMSE did the acoustic-prosodic fusion transformer achieve on DAIC-WOZ?",
+    "expected_paper_ids": ["eval-paper-4"],
+    "expected_keywords": ["0.74", "4.82", "rmse", "macro-f1"],
+    "unanswerable": false
+  },
+  {
+    "id": "q07",
+    "category": "methodology",
+    "question": "How does Longformer reduce self-attention complexity from O(n^2) to O(n)?",
+    "expected_paper_ids": ["eval-paper-5"],
+    "expected_keywords": ["sliding-window", "global attention", "o(n)", "4,096"],
+    "unanswerable": false
+  },
+  {
+    "id": "q08",
+    "category": "methodology",
+    "question": "How does GraphRAG cluster entities and generate corpus-wide answers?",
+    "expected_paper_ids": ["eval-paper-6"],
+    "expected_keywords": ["leiden", "community", "summaries", "entity"],
+    "unanswerable": false
+  },
+  {
+    "id": "q09",
+    "category": "cross-paper",
+    "question": "Compare how Attention Is All You Need and Longformer address self-attention sequence length complexity.",
+    "expected_paper_ids": ["eval-paper-1", "eval-paper-5"],
+    "expected_keywords": ["o(n^2)", "o(n)", "sliding-window", "transformer"],
+    "unanswerable": false
+  },
+  {
+    "id": "q10",
+    "category": "cross-paper",
+    "question": "Compare the retrieval mechanisms and limitations of RAG and GraphRAG.",
+    "expected_paper_ids": ["eval-paper-3", "eval-paper-6"],
+    "expected_keywords": ["dpr", "leiden", "multi-hop", "indexing"],
+    "unanswerable": false
+  },
+  {
+    "id": "q11",
+    "category": "gaps",
+    "question": "What limitations and research gaps affect speech-based depression detection on DAIC-WOZ?",
+    "expected_paper_ids": ["eval-paper-4"],
+    "expected_keywords": ["small", "189", "demographic", "longitudinal"],
+    "unanswerable": false
+  },
+  {
+    "id": "q12",
+    "category": "gaps",
+    "question": "What indexing cost and update limitations are identified in GraphRAG?",
+    "expected_paper_ids": ["eval-paper-6"],
+    "expected_keywords": ["indexing", "incremental", "leiden", "cost"],
+    "unanswerable": false
+  },
+  {
+    "id": "q13",
+    "category": "datasets",
+    "question": "Compare the question answering benchmarks evaluated in BERT, RAG, and Longformer.",
+    "expected_paper_ids": ["eval-paper-2", "eval-paper-3", "eval-paper-5"],
+    "expected_keywords": ["squad", "natural questions", "hotpotqa", "triviaqa"],
+    "unanswerable": false
+  },
+  {
+    "id": "q14",
+    "category": "datasets",
+    "question": "What pre-training corpora did BERT use and what is its maximum token length?",
+    "expected_paper_ids": ["eval-paper-2"],
+    "expected_keywords": ["bookscorpus", "wikipedia", "512"],
+    "unanswerable": false
+  },
+  {
+    "id": "q15",
+    "category": "factual",
+    "question": "What exact match score did RAG-Sequence achieve on Natural Questions?",
+    "expected_paper_ids": ["eval-paper-3"],
+    "expected_keywords": ["44.5", "natural questions", "rag-sequence"],
+    "unanswerable": false
+  },
+  {
+    "id": "q16",
+    "category": "unanswerable",
+    "question": "What hyperparameter learning rate schedule did GPT-4 use for multimodal vision training?",
+    "expected_paper_ids": [],
+    "expected_keywords": ["insufficient evidence"],
+    "unanswerable": true
+  },
+  {
+    "id": "q17",
+    "category": "unanswerable",
+    "question": "Which protein folding RMSD score did AlphaFold 3 report on CASP15 ligands?",
+    "expected_paper_ids": [],
+    "expected_keywords": ["insufficient evidence"],
+    "unanswerable": true
+  },
+  {
+    "id": "q18",
+    "category": "unanswerable",
+    "question": "What quantum error correction threshold was measured in the Sycamore surface code experiment?",
+    "expected_paper_ids": [],
+    "expected_keywords": ["insufficient evidence"],
+    "unanswerable": true
+  }
+]

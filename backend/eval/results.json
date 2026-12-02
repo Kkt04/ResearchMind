@@ -1,0 +1,503 @@
+{
+  "run_at": "2026-12-02T15:36:16.849550+00:00",
+  "mode": "offline_deterministic_grounded",
+  "llm_provider": "none (offline)",
+  "total_questions": 18,
+  "answerable_questions": 15,
+  "unanswerable_trap_questions": 3,
+  "aggregate_metrics": {
+    "retrieval_recall": 0.9815,
+    "retrieval_precision": 0.9537,
+    "answerable_retrieval_recall": 0.9778,
+    "citation_correctness": 0.9815,
+    "answer_relevance": 0.9861,
+    "groundedness_token_support": 0.9885,
+    "unanswerable_abstention_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "fabricated_citation_count": 0
+  },
+  "results": [
+    {
+      "id": "q01",
+      "category": "factual",
+      "question": "What BLEU scores did the Transformer achieve on WMT 2014 English-to-German and English-to-French?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-1"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-1"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-1"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9836,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Attention Is All You Need (2017, p. 1): The Transformer dispenses with recurrence and convolutions entirely, relying solely on multi-head self-attention. On WMT 2014 English-to-German translation it achieves 28.4 BLEU, improving over existing ensembles.\n[2] According to Attention Is All You Need (2017,"
+    },
+    {
+      "id": "q02",
+      "category": "methodology",
+      "question": "What two unsupervised pre-training tasks does BERT use?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-2"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-2"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-2"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9868,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019, p. 2): BERT pre-trains a deep bidirectional Transformer encoder using two unsupervised tasks: Masked Language Modeling (MLM), masking 15% of WordPiece tokens, and Next Sentence Prediction (NSP) on BooksCorpus and En"
+    },
+    {
+      "id": "q03",
+      "category": "factual",
+      "question": "What score did BERT achieve on GLUE and SQuAD v1.1?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-2"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-2"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-2"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9861,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019, p. 6): BERT-Large achieves 80.5% on the GLUE benchmark and 93.2 F1 on SQuAD v1.1. Input sequences are capped at 512 tokens due to quadratic self-attention cost.\n[2] According to BERT: Pre-training of Deep Bidirectio"
+    },
+    {
+      "id": "q04",
+      "category": "methodology",
+      "question": "How does RAG combine parametric and non-parametric memory?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-3"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-3"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-3"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9873,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020, p. 1): RAG combines a pre-trained parametric generator (BART-Large) with a non-parametric dense vector index of Wikipedia accessed via Dense Passage Retrieval (DPR).\n[2] According to Retrieval-Augmented Generation for Knowledge-Int"
+    },
+    {
+      "id": "q05",
+      "category": "datasets",
+      "question": "Which datasets were used to evaluate speech-based depression detection with wav2vec 2.0?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-4"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-4"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-4"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9859,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Speech-Based Depression Detection Using Acoustic and Prosodic Transformers (2023, p. 3): Our architecture extracts contextualized speech representations using wav2vec 2.0 and fuses them with handcrafted eGeMAPS prosodic descriptors via cross-attention layers.\n[2] According to Speech-Based Depression De"
+    },
+    {
+      "id": "q06",
+      "category": "factual",
+      "question": "What macro-F1 and RMSE did the acoustic-prosodic fusion transformer achieve on DAIC-WOZ?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-4"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-4"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-4"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9859,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Speech-Based Depression Detection Using Acoustic and Prosodic Transformers (2023, p. 9): Evaluated on DAIC-WOZ (189 clinical interviews) and E-DAIC, the model reaches 0.74 macro-F1 and 4.82 RMSE on PHQ-8. Key limitations include small cohort size, demographic skew, and lack of longitudinal out-of-clini"
+    },
+    {
+      "id": "q07",
+      "category": "methodology",
+      "question": "How does Longformer reduce self-attention complexity from O(n^2) to O(n)?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-5"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-1",
+        "eval-paper-5"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-1",
+        "eval-paper-5"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 0.5,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9837,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Longformer: The Long-Document Transformer (2020, p. 2): Longformer replaces full O(n^2) self-attention with O(n) complexity by combining local sliding-window attention (window size 512) with global attention on special tokens such as [CLS].\n[2] According to Attention Is All You Need (2017, p. 8): On WM"
+    },
+    {
+      "id": "q08",
+      "category": "methodology",
+      "question": "How does GraphRAG cluster entities and generate corpus-wide answers?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-6"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-6"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-6"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9867,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to GraphRAG: From Local to Global Knowledge Graph Retrieval (2024, p. 4): GraphRAG extracts entities and relationships from text chunks using an LLM, clusters the resulting knowledge graph via Leiden community detection, and pre-generates hierarchical community summaries.\n[2] According to GraphRAG: From L"
+    },
+    {
+      "id": "q09",
+      "category": "cross-paper",
+      "question": "Compare how Attention Is All You Need and Longformer address self-attention sequence length complexity.",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-1",
+        "eval-paper-5"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-1",
+        "eval-paper-5"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-1",
+        "eval-paper-5"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9837,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Attention Is All You Need (2017, p. 8): On WMT 2014 English-to-French, the big Transformer reaches 41.8 BLEU after training for 3.5 days on 8 P100 GPUs. Self-attention layers incur O(n^2 * d) complexity per layer when sequence length n is large.\n[2] According to Longformer: The Long-Document Transforme"
+    },
+    {
+      "id": "q10",
+      "category": "cross-paper",
+      "question": "Compare the retrieval mechanisms and limitations of RAG and GraphRAG.",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-3",
+        "eval-paper-6"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-3",
+        "eval-paper-6"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-3",
+        "eval-paper-6"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.987,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to GraphRAG: From Local to Global Knowledge Graph Retrieval (2024, p. 4): GraphRAG extracts entities and relationships from text chunks using an LLM, clusters the resulting knowledge graph via Leiden community detection, and pre-generates hierarchical community summaries.\n[2] According to GraphRAG: From L"
+    },
+    {
+      "id": "q11",
+      "category": "gaps",
+      "question": "What limitations and research gaps affect speech-based depression detection on DAIC-WOZ?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-4"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-4"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-4"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9859,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Speech-Based Depression Detection Using Acoustic and Prosodic Transformers (2023, p. 9): Evaluated on DAIC-WOZ (189 clinical interviews) and E-DAIC, the model reaches 0.74 macro-F1 and 4.82 RMSE on PHQ-8. Key limitations include small cohort size, demographic skew, and lack of longitudinal out-of-clini"
+    },
+    {
+      "id": "q12",
+      "category": "gaps",
+      "question": "What indexing cost and update limitations are identified in GraphRAG?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-6"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-6"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-6"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9867,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to GraphRAG: From Local to Global Knowledge Graph Retrieval (2024, p. 10): On global sensemaking questions, GraphRAG achieves a 72-83% win rate in comprehensiveness over vector RAG, though incremental graph maintenance without full re-indexing remains an open research gap.\n[2] According to GraphRAG: From "
+    },
+    {
+      "id": "q13",
+      "category": "datasets",
+      "question": "Compare the question answering benchmarks evaluated in BERT, RAG, and Longformer.",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-2",
+        "eval-paper-3",
+        "eval-paper-5"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-2",
+        "eval-paper-3",
+        "eval-paper-6"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-2",
+        "eval-paper-3",
+        "eval-paper-6"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 0.6667,
+        "retrieval_precision": 0.6667,
+        "citation_correctness": 0.6667,
+        "answer_relevance": 0.75,
+        "groundedness": 0.9888,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019, p. 6): BERT-Large achieves 80.5% on the GLUE benchmark and 93.2 F1 on SQuAD v1.1. Input sequences are capped at 512 tokens due to quadratic self-attention cost.\n[2] According to Retrieval-Augmented Generation for Kn"
+    },
+    {
+      "id": "q14",
+      "category": "datasets",
+      "question": "What pre-training corpora did BERT use and what is its maximum token length?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-2"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-2"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-2"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9861,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (2019, p. 2): BERT pre-trains a deep bidirectional Transformer encoder using two unsupervised tasks: Masked Language Modeling (MLM), masking 15% of WordPiece tokens, and Next Sentence Prediction (NSP) on BooksCorpus and En"
+    },
+    {
+      "id": "q15",
+      "category": "factual",
+      "question": "What exact match score did RAG-Sequence achieve on Natural Questions?",
+      "unanswerable": false,
+      "expected_paper_ids": [
+        "eval-paper-3"
+      ],
+      "retrieved_paper_ids": [
+        "eval-paper-3"
+      ],
+      "cited_paper_ids": [
+        "eval-paper-3"
+      ],
+      "insufficient_evidence_flagged": false,
+      "abstained": false,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 0.9881,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "[1] According to Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020, p. 7): On Natural Questions, RAG-Sequence scores 44.5 exact match and generates more factual, specific responses than closed-book BART. However, single-step dense retrieval underperforms on multi-hop reasoning and remains bounded b"
+    },
+    {
+      "id": "q16",
+      "category": "unanswerable",
+      "question": "What hyperparameter learning rate schedule did GPT-4 use for multimodal vision training?",
+      "unanswerable": true,
+      "expected_paper_ids": [],
+      "retrieved_paper_ids": [],
+      "cited_paper_ids": [],
+      "insufficient_evidence_flagged": true,
+      "abstained": true,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "Insufficient evidence in your current paper library to answer this reliably. No ingested paper matches the requested concepts."
+    },
+    {
+      "id": "q17",
+      "category": "unanswerable",
+      "question": "Which protein folding RMSD score did AlphaFold 3 report on CASP15 ligands?",
+      "unanswerable": true,
+      "expected_paper_ids": [],
+      "retrieved_paper_ids": [],
+      "cited_paper_ids": [],
+      "insufficient_evidence_flagged": true,
+      "abstained": true,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "Insufficient evidence in your current paper library to answer this reliably. No ingested paper matches the requested concepts."
+    },
+    {
+      "id": "q18",
+      "category": "unanswerable",
+      "question": "What quantum error correction threshold was measured in the Sycamore surface code experiment?",
+      "unanswerable": true,
+      "expected_paper_ids": [],
+      "retrieved_paper_ids": [],
+      "cited_paper_ids": [],
+      "insufficient_evidence_flagged": true,
+      "abstained": true,
+      "metrics": {
+        "retrieval_recall": 1.0,
+        "retrieval_precision": 1.0,
+        "citation_correctness": 1.0,
+        "answer_relevance": 1.0,
+        "groundedness": 1.0,
+        "fabricated_citations": 0,
+        "hallucinated": false
+      },
+      "answer_preview": "Insufficient evidence in your current paper library to answer this reliably. No ingested paper matches the requested concepts."
+    }
+  ]
+}

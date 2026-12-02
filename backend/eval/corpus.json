@@ -1,0 +1,176 @@
+[
+  {
+    "id": "eval-paper-1",
+    "title": "Attention Is All You Need",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar",
+    "year": "2017",
+    "abstract": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+    "methodology": "Multi-head self-attention encoder-decoder Transformer with positional encodings",
+    "dataset": "WMT 2014 English-to-German, WMT 2014 English-to-French",
+    "key_findings": "Achieved 28.4 BLEU on WMT 2014 English-to-German and 41.8 BLEU on English-to-French with significantly less training time.",
+    "limitations": "Quadratic memory and compute complexity O(n^2) with respect to sequence length.",
+    "research_gaps": "Scaling self-attention to very long documents and non-text modalities.",
+    "rating": 5,
+    "status": "ready",
+    "tags": ["transformers", "attention", "nlp"],
+    "chunks": [
+      {
+        "chunk_id": "ep1-c1",
+        "page_number": 1,
+        "section": "Abstract",
+        "text": "The Transformer dispenses with recurrence and convolutions entirely, relying solely on multi-head self-attention. On WMT 2014 English-to-German translation it achieves 28.4 BLEU, improving over existing ensembles."
+      },
+      {
+        "chunk_id": "ep1-c2",
+        "page_number": 8,
+        "section": "Results & Complexity",
+        "text": "On WMT 2014 English-to-French, the big Transformer reaches 41.8 BLEU after training for 3.5 days on 8 P100 GPUs. Self-attention layers incur O(n^2 * d) complexity per layer when sequence length n is large."
+      }
+    ]
+  },
+  {
+    "id": "eval-paper-2",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova",
+    "year": "2019",
+    "abstract": "We introduce BERT, designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context.",
+    "methodology": "Bidirectional Transformer encoder pre-trained with Masked Language Modeling (MLM) and Next Sentence Prediction (NSP)",
+    "dataset": "BooksCorpus (800M words), English Wikipedia (2,500M words), GLUE, SQuAD v1.1",
+    "key_findings": "Obtained 80.5% GLUE score and 93.2 F1 on SQuAD v1.1, advancing 11 NLP benchmarks.",
+    "limitations": "512-token maximum sequence length and discrepancy between pre-training [MASK] tokens and fine-tuning.",
+    "research_gaps": "Reducing pre-training compute footprint and removing [MASK] discrepancy.",
+    "rating": 5,
+    "status": "ready",
+    "tags": ["bert", "pretraining", "nlp"],
+    "chunks": [
+      {
+        "chunk_id": "ep2-c1",
+        "page_number": 2,
+        "section": "Pre-training Objectives",
+        "text": "BERT pre-trains a deep bidirectional Transformer encoder using two unsupervised tasks: Masked Language Modeling (MLM), masking 15% of WordPiece tokens, and Next Sentence Prediction (NSP) on BooksCorpus and English Wikipedia."
+      },
+      {
+        "chunk_id": "ep2-c2",
+        "page_number": 6,
+        "section": "Experiments",
+        "text": "BERT-Large achieves 80.5% on the GLUE benchmark and 93.2 F1 on SQuAD v1.1. Input sequences are capped at 512 tokens due to quadratic self-attention cost."
+      }
+    ]
+  },
+  {
+    "id": "eval-paper-3",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "authors": "Patrick Lewis, Ethan Perez, Aleksandra Piktus",
+    "year": "2020",
+    "abstract": "We explore general-purpose fine-tuning for retrieval-augmented generation (RAG) combining parametric seq2seq memory with non-parametric dense Wikipedia index.",
+    "methodology": "DPR bi-encoder dense retriever + BART-Large seq2seq generator trained end-to-end (RAG-Sequence and RAG-Token)",
+    "dataset": "Natural Questions, TriviaQA, WebQuestions, MS-MARCO, FEVER",
+    "key_findings": "RAG achieves 44.5 EM on Natural Questions, reduces factual hallucination vs closed-book BART, and enables hot-swapping non-parametric knowledge.",
+    "limitations": "Dependent on dense index coverage and retrieval latency; single-hop retrieval struggles on multi-hop questions.",
+    "research_gaps": "Multi-hop iterative retrieval and dynamic index updating without full re-encoding.",
+    "rating": 5,
+    "status": "ready",
+    "tags": ["rag", "retrieval", "hallucination"],
+    "chunks": [
+      {
+        "chunk_id": "ep3-c1",
+        "page_number": 1,
+        "section": "Introduction",
+        "text": "RAG combines a pre-trained parametric generator (BART-Large) with a non-parametric dense vector index of Wikipedia accessed via Dense Passage Retrieval (DPR)."
+      },
+      {
+        "chunk_id": "ep3-c2",
+        "page_number": 7,
+        "section": "Results & Limitations",
+        "text": "On Natural Questions, RAG-Sequence scores 44.5 exact match and generates more factual, specific responses than closed-book BART. However, single-step dense retrieval underperforms on multi-hop reasoning and remains bounded by Wikipedia coverage."
+      }
+    ]
+  },
+  {
+    "id": "eval-paper-4",
+    "title": "Speech-Based Depression Detection Using Acoustic and Prosodic Transformers",
+    "authors": "Elena Rostova, Marcus Vance, Priya Nair",
+    "year": "2023",
+    "abstract": "We evaluate wav2vec 2.0 and prosodic fusion transformers for passive depression severity estimation from clinical interview speech.",
+    "methodology": "Self-supervised wav2vec 2.0 acoustic encoder fused with eGeMAPS prosodic features via cross-attention",
+    "dataset": "DAIC-WOZ (189 clinical interviews), E-DAIC",
+    "key_findings": "Cross-attention acoustic-prosodic fusion achieves 0.74 macro-F1 and 4.82 RMSE on PHQ-8 depression scores on DAIC-WOZ.",
+    "limitations": "Small sample size (189 subjects), demographic imbalance, and sensitivity to background clinic noise.",
+    "research_gaps": "Cross-lingual generalization, longitudinal home-recorded validation, and privacy-preserving on-device inference.",
+    "rating": 4,
+    "status": "ready",
+    "tags": ["speech", "depression", "healthcare"],
+    "chunks": [
+      {
+        "chunk_id": "ep4-c1",
+        "page_number": 3,
+        "section": "Methodology",
+        "text": "Our architecture extracts contextualized speech representations using wav2vec 2.0 and fuses them with handcrafted eGeMAPS prosodic descriptors via cross-attention layers."
+      },
+      {
+        "chunk_id": "ep4-c2",
+        "page_number": 9,
+        "section": "Limitations",
+        "text": "Evaluated on DAIC-WOZ (189 clinical interviews) and E-DAIC, the model reaches 0.74 macro-F1 and 4.82 RMSE on PHQ-8. Key limitations include small cohort size, demographic skew, and lack of longitudinal out-of-clinic validation."
+      }
+    ]
+  },
+  {
+    "id": "eval-paper-5",
+    "title": "Longformer: The Long-Document Transformer",
+    "authors": "Iz Beltagy, Matthew E. Peters, Arman Cohan",
+    "year": "2020",
+    "abstract": "Transformer-based models are unable to process long sequences due to self-attention scaling quadratically. Longformer introduces linear O(n) sliding-window plus global attention.",
+    "methodology": "Dilated sliding-window local attention combined with task-motivated global attention",
+    "dataset": "WikiHop, TriviaQA, HotpotQA, IMDB, Hyperpartisan",
+    "key_findings": "Processes up to 4,096 tokens with linear O(n) complexity, achieving 75.0 accuracy on WikiHop and 74.3 F1 on HotpotQA.",
+    "limitations": "Still slower than pure linear RNNs on ultra-long streams beyond 16K tokens.",
+    "research_gaps": "Extending sparse attention to cross-document knowledge graph reasoning.",
+    "rating": 4,
+    "status": "ready",
+    "tags": ["long-context", "transformers", "sparse-attention"],
+    "chunks": [
+      {
+        "chunk_id": "ep5-c1",
+        "page_number": 2,
+        "section": "Attention Pattern",
+        "text": "Longformer replaces full O(n^2) self-attention with O(n) complexity by combining local sliding-window attention (window size 512) with global attention on special tokens such as [CLS]."
+      },
+      {
+        "chunk_id": "ep5-c2",
+        "page_number": 6,
+        "section": "QA Benchmarks",
+        "text": "Longformer supports sequences up to 4,096 tokens and reaches 75.0 accuracy on WikiHop and 74.3 F1 on HotpotQA multi-hop QA."
+      }
+    ]
+  },
+  {
+    "id": "eval-paper-6",
+    "title": "GraphRAG: From Local to Global Knowledge Graph Retrieval",
+    "authors": "Darren Edge, Ha Trinh, Newman Cheng",
+    "year": "2024",
+    "abstract": "We propose GraphRAG, building an entity knowledge graph and hierarchical community summaries to answer global sensemaking queries across large corpora.",
+    "methodology": "LLM-extracted entity-relation graph + Leiden hierarchical community detection + map-reduce community summarization",
+    "dataset": "Podcast transcripts, News articles corpus (1M tokens)",
+    "key_findings": "Outperforms baseline vector RAG on comprehensiveness (72-83% win rate) and diversity for global corpus-wide queries.",
+    "limitations": "High upfront indexing token cost for entity extraction and community summarization.",
+    "research_gaps": "Incremental graph updates without recomputing full Leiden communities.",
+    "rating": 5,
+    "status": "ready",
+    "tags": ["knowledge-graph", "rag", "summarization"],
+    "chunks": [
+      {
+        "chunk_id": "ep6-c1",
+        "page_number": 4,
+        "section": "Indexing Pipeline",
+        "text": "GraphRAG extracts entities and relationships from text chunks using an LLM, clusters the resulting knowledge graph via Leiden community detection, and pre-generates hierarchical community summaries."
+      },
+      {
+        "chunk_id": "ep6-c2",
+        "page_number": 10,
+        "section": "Evaluation & Cost",
+        "text": "On global sensemaking questions, GraphRAG achieves a 72-83% win rate in comprehensiveness over vector RAG, though incremental graph maintenance without full re-indexing remains an open research gap."
+      }
+    ]
+  }
+]

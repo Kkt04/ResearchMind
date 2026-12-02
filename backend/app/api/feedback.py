@@ -1,21 +1,31 @@
 from fastapi import APIRouter, HTTPException
-from app.models.schemas import FeedbackRequest, FeedbackResponse
-from app.services import paper_service
+
+from app.core.cache import query_cache
 from app.core.cognee_client import improve_paper
+from app.db.repositories import PaperRepository
+from app.models.schemas import FeedbackRequest, FeedbackResponse
 
 router = APIRouter(prefix="/feedback", tags=["feedback"])
 
 
 @router.post("/", response_model=FeedbackResponse)
 async def submit_feedback(request: FeedbackRequest):
-    paper = paper_service.get_paper_by_id(request.paper_id)
+    repo = PaperRepository()
+    paper = await repo.get_by_id(request.paper_id, include_chunks=False)
     if not paper:
         raise HTTPException(status_code=404, detail="Paper not found")
 
-    success = await improve_paper(request.paper_id, request.feedback, request.rating)
-    paper_service.update_paper_rating(request.paper_id, request.rating, request.feedback)
+    await improve_paper(request.paper_id, request.feedback, request.rating)
+    await repo.update(
+        request.paper_id,
+        {"rating": request.rating, "feedback": request.feedback},
+    )
+    await query_cache.invalidate_all()
 
+    weight_change = (
+        "increased" if request.rating >= 4 else "decreased" if request.rating <= 2 else "unchanged"
+    )
     return {
         "success": True,
-        "message": f"Feedback recorded. Paper credibility weight {'increased' if request.rating >= 4 else 'decreased' if request.rating <= 2 else 'unchanged'}.",
+        "message": f"Feedback recorded. Paper credibility weight {weight_change}.",
     }
